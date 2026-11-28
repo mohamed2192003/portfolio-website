@@ -1,9 +1,4 @@
-export type ProjectFilterCategory =
-  | "All"
-  | "Data Analytics"
-  | "Backend"
-  | "Frontend"
-  | "Machine Learning"
+export type ProjectFilterCategory = "All" | "Full-Stack" | "Backend" | "Frontend" | "Data & ML"
 
 export interface ProjectCaseStudy {
   id: string
@@ -21,9 +16,10 @@ export interface ProjectCaseStudy {
   architectureFlow?: string[]
   pipelineSteps?: string[]
   uiHighlights?: string[]
+  status?: string
   repoUrl?: string
+  repoNote?: string
   liveUrl?: string
-  verificationNote?: string
 }
 
 export interface AdditionalProjectItem {
@@ -32,264 +28,166 @@ export interface AdditionalProjectItem {
   category: Exclude<ProjectFilterCategory, "All">
   description: string
   technologies: string[]
-  source: "cv" | "previous-portfolio"
-  sourceLabel: string
   repoUrl?: string
-  liveUrl?: string
 }
+
+const github = "https://github.com/mohamed2192003"
 
 export const featuredProjects: ProjectCaseStudy[] = [
   {
-    id: "course-management-system",
+    id: "samy-modern-platform",
     index: "01",
-    title: "Course Management System",
-    categoryLabel: "Backend Development",
-    filterCategories: ["Backend"],
+    title: "Samy Modern E-Commerce Platform & Admin Panel",
+    categoryLabel: "Full-Stack · Production Work",
+    filterCategories: ["Full-Stack"],
     layoutVariant: "backend",
+    status: "In development",
     summary:
-      "A structured backend service built with Node.js, Express.js, and MongoDB to power user authentication, role-aware authorization, course enrollment, and RESTful resource management.",
+      "The online store and admin panel for Samy Modern, a furniture company. Customers will browse and order the catalog online, and the team runs products, orders, and reports without a developer.",
     contribution:
-      "Designed and implemented the backend services, database schemas, authentication middleware, authorization checks, and enrollment REST APIs.",
+      "Sole engineer on the project. I own the database design, the API, the storefront, and the admin panel.",
     problem:
-      "Managing courses, learners, and enrollments requires clear separation between public catalog access, authenticated student actions, and protected administrative operations.",
+      "A furniture business needs its catalog online and needs to see what sells, without depending on a developer for every product change or report.",
     solution:
-      "Architected an MVC-inspired Express.js REST API backed by MongoDB, enforcing token-based authentication and role-aware authorization before executing enrollment and course business logic.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "REST APIs", "JWT Authentication"],
+      "A Next.js storefront and admin panel on a NestJS API with PostgreSQL and Prisma. The admin dashboard turns order data into sales reports and product statistics.",
+    technologies: ["Next.js", "NestJS", "PostgreSQL 16", "Prisma", "TypeScript"],
     keyFeatures: [
-      "User registration & token-based authentication",
-      "Role-aware authorization for course & user routes",
-      "Course creation, listing, and enrollment workflows",
-      "Structured REST API endpoints with MongoDB persistence",
+      "E-commerce storefront for the furniture catalog",
+      "Admin panel for products and orders",
+      "Sales reports for the business",
+      "Product statistics dashboard",
     ],
-    architectureFlow: ["Client", "API Routes", "Authentication", "Business Logic", "MongoDB"],
-    // repoUrl: "https://github.com/your-handle/course-management-system",
+    architectureFlow: ["Next.js Storefront & Admin", "NestJS API", "Prisma", "PostgreSQL 16"],
+    repoNote: "Private company repository",
   },
   {
-    id: "social-media-platform-api",
+    id: "ecommerce-api-nestjs",
     index: "02",
-    title: "Social Media Platform API",
+    title: "E-Commerce API",
     categoryLabel: "Backend Engineering",
     filterCategories: ["Backend"],
     layoutVariant: "backend",
     summary:
-      "Backend engineering project supporting core social interactions—users, posts, comments, and likes—secured with JWT authentication and role-based authorization.",
+      "A modular NestJS backend for an online store, covering the full path from catalog to cart to order, with JWT authentication and validated requests.",
     contribution:
-      "Built the end-to-end backend API layer, relational document references in MongoDB, JWT auth flow, and role-based access control.",
+      "Designed and built the API: module structure, MongoDB schemas, authentication, and request validation.",
     problem:
-      "Social platforms handle interconnected user-generated content where ownership, permissions, and interaction consistency must be enforced on every request.",
+      "A store backend has many connected parts (catalog, cart, orders, users) that have to stay consistent and reject bad input at the door.",
     solution:
-      "Implemented modular Express.js controllers and Mongoose models for users, posts, comments, and likes, paired with JWT verification and role-based authorization middleware.",
-    technologies: [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Mongoose",
-      "JWT Authentication",
-      "Role-Based Authorization",
-    ],
+      "One NestJS module per domain (auth, users, brands, categories, products, cart, wishlist, orders, transactions), each with its own controllers, services, and validated DTOs on top of Mongoose models.",
+    technologies: ["NestJS", "TypeScript", "MongoDB", "Mongoose", "JWT", "class-validator"],
     keyFeatures: [
-      "User profiles & JWT-secured session tokens",
-      "Post publishing, editing, and feed retrieval",
-      "Nested comments and like/unlike interaction endpoints",
-      "Role-based authorization & ownership validation",
+      "Auth and user modules with JWT and bcrypt",
+      "Catalog: brands, categories, and products",
+      "Cart and wishlist modules",
+      "Orders and transactions modules",
     ],
-    architectureFlow: ["Client Request", "JWT Auth Guard", "Role Middleware", "Content Controllers", "MongoDB"],
+    architectureFlow: ["Client", "Guards & Validation", "Domain Modules", "Mongoose", "MongoDB"],
+    repoUrl: `${github}/E-Commerce`,
   },
   {
-    id: "book-store-management-system",
+    id: "social-media-app-api",
     index: "03",
-    title: "Book Store Management System",
-    categoryLabel: "Backend Development",
+    title: "Social Media App API",
+    categoryLabel: "Backend Engineering",
     filterCategories: ["Backend"],
     layoutVariant: "backend",
     summary:
-      "An API and database-oriented backend system managing books, categories, users, and orders with structured validation, centralized error handling, and database optimization.",
+      "A TypeScript and Express backend for a social platform: users, posts, comments, likes, friendships, messages, and notifications.",
     contribution:
-      "Developed the RESTful APIs, request validation rules, error-handling pipeline, and MongoDB query optimization.",
+      "Built the backend end to end: module structure, MongoDB models, authentication, and the integrations around it.",
     problem:
-      "Inventory, category hierarchies, and order records can easily degrade in reliability and query speed without strict input validation and intentional schema design.",
+      "Social platforms handle connected user content where ownership and permissions must be checked on every request.",
     solution:
-      "Built dedicated RESTful endpoints for books, categories, users, and orders, applying schema validation, centralized error handling, and database optimization techniques.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "RESTful APIs", "API Validation", "Error Handling"],
+      "Modular Express 5 services in TypeScript with Mongoose models and JWT authentication, using Redis, Socket.IO, and S3 file storage alongside the core API.",
+    technologies: ["Node.js", "Express 5", "TypeScript", "MongoDB", "Redis", "Socket.IO", "AWS S3"],
     keyFeatures: [
-      "RESTful CRUD for books, categories, users, and orders",
-      "Input validation to prevent malformed payloads",
-      "Centralized error handling with consistent responses",
-      "Database optimization techniques for catalog queries",
+      "Auth and user modules with JWT",
+      "Posts, comments, and likes",
+      "Friendships and messages modules",
+      "Notifications module",
     ],
-    architectureFlow: ["REST Client", "Validation Layer", "Order & Catalog Logic", "Error Handler", "MongoDB"],
+    architectureFlow: ["Client Request", "Auth Middleware", "Feature Modules", "MongoDB & Redis"],
+    repoUrl: `${github}/SocialMediaApp`,
+  },
+  {
+    id: "covid-19-survival-prediction",
+    index: "04",
+    title: "COVID-19 Survival Prediction Model",
+    categoryLabel: "Machine Learning / Data Analytics",
+    filterCategories: ["Data & ML"],
+    layoutVariant: "ml",
+    summary:
+      "Statistical analysis and predictive modeling on a 10,000-patient synthetic COVID-19 dataset (Synthea), using clinical indicators to predict survival with interpretable results.",
+    contribution:
+      "Performed the statistical analysis, prepared the dataset, trained the models, and structured the interpretable outputs.",
+    problem:
+      "Clinical datasets hold many interacting indicators that need careful statistical exploration before a model's predictions can be trusted or explained.",
+    solution:
+      "A Python pipeline that explores the clinical indicators statistically, prepares features, and trains survival classification models with interpretable outputs.",
+    technologies: ["Python", "Pandas", "Scikit-learn", "Statistical Analysis", "Machine Learning"],
+    keyFeatures: [
+      "Statistical exploration of clinical indicators",
+      "Dataset preparation and feature handling",
+      "Survival classification modeling",
+      "Focus on interpretable results",
+    ],
+    pipelineSteps: ["Clinical Dataset", "Statistical EDA", "Feature Prep", "ML Modeling", "Interpretable Output"],
+    repoUrl: `${github}/GradProject`,
   },
   {
     id: "fresh-cart-ecommerce",
-    index: "04",
+    index: "05",
     title: "Fresh Cart E-Commerce Application",
     categoryLabel: "Frontend Development",
     filterCategories: ["Frontend"],
     layoutVariant: "frontend",
     summary:
-      "A responsive React.js e-commerce frontend featuring centralized Redux Toolkit state management, live API integration, and a structured shopping experience.",
+      "A responsive React e-commerce frontend with Redux Toolkit state, TanStack Query data fetching, and validated forms.",
     contribution:
-      "Developed the responsive React.js application, component organization, Redux Toolkit state flows, and REST API integration.",
+      "Built the React application: component structure, state management, API integration, and forms.",
     problem:
-      "E-commerce interfaces require synchronized cart, product catalog, and user session state across multiple views and screen sizes.",
+      "E-commerce interfaces need cart, catalog, and session state to stay in sync across many views and screen sizes.",
     solution:
-      "Organized modular React components connected to Redux Toolkit slices and API integration services to keep catalog browsing and cart state predictable and responsive.",
-    technologies: ["React.js", "Redux Toolkit", "Tailwind CSS", "API Integration", "Responsive Design"],
+      "Modular React components connected to Redux Toolkit and TanStack Query, with Formik and Yup handling form validation.",
+    technologies: ["React", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "Formik & Yup"],
     keyFeatures: [
-      "Centralized cart & application state via Redux Toolkit",
-      "Asynchronous product & catalog API integration",
-      "Modular, reusable React component architecture",
-      "Responsive layout adapted for desktop and mobile viewports",
+      "Cart and app state with Redux Toolkit",
+      "API data fetching and caching with TanStack Query",
+      "Validated forms with Formik and Yup",
+      "Responsive layout for desktop and mobile",
     ],
-    uiHighlights: [
-      "Responsive Product Grid",
-      "Redux Cart State Sync",
-      "API-Driven Catalog",
-      "Component Modularity",
-    ],
-  },
-  {
-    id: "supermarket-sales-dashboard",
-    index: "05",
-    title: "Supermarket Sales Dashboard",
-    categoryLabel: "Data Analytics / Business Intelligence",
-    filterCategories: ["Data Analytics"],
-    layoutVariant: "analytics",
-    summary:
-      "An interactive Power BI dashboard built to analyze supermarket sales performance and customer behavior through structured business intelligence visuals.",
-    contribution:
-      "Cleaned and modeled retail sales data and designed interactive Power BI views for performance and customer behavior analysis.",
-    problem:
-      "Raw transaction logs make it difficult for retail stakeholders to spot category performance shifts, branch trends, and customer purchasing behavior.",
-    solution:
-      "Transformed transactional sales records into an interactive Power BI report with filterable views highlighting sales performance and customer patterns.",
-    technologies: ["Power BI", "Data Analysis", "Business Intelligence", "Data Visualization"],
-    keyFeatures: [
-      "Interactive sales performance overview",
-      "Customer behavior & purchasing pattern breakdown",
-      "Dynamic filtering across categories and segments",
-      "Business-ready visual storytelling",
-    ],
-    pipelineSteps: ["Sales Records", "Data Modeling", "KPI Measures", "Power BI Visuals", "Business Insights"],
-  },
-  {
-    id: "covid-19-survival-prediction",
-    index: "06",
-    title: "COVID-19 Survival Prediction Model",
-    categoryLabel: "Machine Learning / Data Analytics",
-    filterCategories: ["Machine Learning", "Data Analytics"],
-    layoutVariant: "ml",
-    summary:
-      "Predictive modeling and statistical analysis on healthcare datasets using clinical indicators and machine learning techniques to generate interpretable results.",
-    contribution:
-      "Performed statistical analysis on clinical indicators, prepared healthcare datasets, trained predictive models, and structured interpretable outputs.",
-    problem:
-      "Clinical datasets contain multi-factor indicators that require careful statistical exploration before training interpretable predictive models.",
-    solution:
-      "Combined exploratory statistical analysis with Python machine learning workflows to evaluate clinical indicators and surface interpretable survival predictions.",
-    technologies: ["Python", "Pandas", "Scikit-learn", "Statistical Analysis", "Machine Learning"],
-    keyFeatures: [
-      "Statistical exploration of clinical indicators",
-      "Healthcare dataset preparation & feature handling",
-      "Machine learning classification modeling",
-      "Focus on interpretable analytical results",
-    ],
-    pipelineSteps: ["Clinical Dataset", "Statistical EDA", "Feature Prep", "ML Modeling", "Interpretable Output"],
-  },
-  {
-    id: "sales-forecasting-python",
-    index: "07",
-    title: "Sales Forecasting",
-    categoryLabel: "Data Analytics / Predictive Modeling",
-    filterCategories: ["Data Analytics", "Machine Learning"],
-    layoutVariant: "analytics",
-    summary:
-      "Python-based regression and forecasting workflow designed to explore historical sales behavior and predict future sales trends.",
-    contribution:
-      "Analyzed historical sales series, implemented regression and forecasting models in Python, and visualized projected trends.",
-    problem:
-      "Planning inventory and revenue targets without quantitative trend estimation leaves teams reactive to seasonal and historical fluctuations.",
-    solution:
-      "Built a Python regression and forecasting pipeline that explores historical sales patterns and models future trend trajectories.",
-    technologies: ["Python", "Pandas", "Scikit-learn", "Regression", "Forecasting", "Matplotlib"],
-    keyFeatures: [
-      "Historical sales trend exploration",
-      "Regression-based predictive modeling",
-      "Future trend forecasting workflow",
-      "Visual comparison of historical vs. projected patterns",
-    ],
-    pipelineSteps: ["Historical Sales", "Trend Exploration", "Feature Engineering", "Regression Model", "Forecast"],
-  },
-  {
-    id: "weather-application",
-    index: "08",
-    title: "Weather Application",
-    categoryLabel: "Frontend Development / API Integration",
-    filterCategories: ["Frontend"],
-    layoutVariant: "frontend",
-    summary:
-      "A responsive React.js web application consuming the OpenWeather API to deliver real-time weather updates through a clean, accessible interface.",
-    contribution:
-      "Built the React.js interface, asynchronous OpenWeather API integration, and responsive weather display.",
-    problem:
-      "Presenting live meteorological data clearly requires handling asynchronous API states, location queries, and responsive layout hierarchy.",
-    solution:
-      "Integrated OpenWeather API endpoints into a lightweight React.js frontend with clean state handling and responsive weather cards.",
-    technologies: ["React.js", "JavaScript", "OpenWeather API", "Responsive Design"],
-    keyFeatures: [
-      "Real-time weather updates via OpenWeather API",
-      "Asynchronous fetch & error state handling",
-      "Clean, responsive weather interface",
-      "Fast, lightweight client-side rendering",
-    ],
-    uiHighlights: [
-      "Live OpenWeather Sync",
-      "Async State Handling",
-      "Responsive Weather UI",
-      "Clean Data Readout",
-    ],
+    uiHighlights: ["Responsive Product Grid", "Redux Cart State", "API-Driven Catalog", "Validated Forms"],
+    repoUrl: `${github}/Fresh__Cart`,
   },
 ]
 
 export const additionalProjects: AdditionalProjectItem[] = [
   {
-    id: "blog-application",
-    title: "Blog Application",
-    category: "Backend",
-    description:
-      "Developed secure backend APIs for blog creation, content management, and user comments.",
-    technologies: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Authentication"],
-    source: "cv",
-    sourceLabel: "Verified in CV",
-  },
-  {
     id: "sarahah-clone",
     title: "Sarahah Clone Application",
     category: "Backend",
     description:
-      "Built anonymous messaging APIs with user authentication and MongoDB integration.",
+      "Anonymous messaging APIs with user authentication and MongoDB integration.",
     technologies: ["Node.js", "Express.js", "MongoDB", "Authentication"],
-    source: "cv",
-    sourceLabel: "Verified in CV",
+    repoUrl: `${github}/Sara7a_App`,
   },
   {
-    id: "flight-data-analysis",
-    title: "Flight Data Analysis",
-    category: "Data Analytics",
+    id: "supermarket-sales-dashboard",
+    title: "Supermarket Sales Dashboard",
+    category: "Data & ML",
     description:
-      "Python-based exploratory analysis identifying flight delay patterns and peak traffic times.",
-    technologies: ["Python", "Pandas", "Data Visualization"],
-    source: "previous-portfolio",
-    sourceLabel: "Featured on previous portfolio",
+      "A sales dashboard analyzing supermarket performance and customer behavior from transaction records.",
+    technologies: ["Excel", "Data Analysis", "Dashboards"],
+    repoUrl: `${github}/Supermarket_Sales_Dashboard`,
   },
   {
-    id: "hr-analytics-dashboard",
-    title: "HR Analytics Dashboard",
-    category: "Data Analytics",
+    id: "weather-application",
+    title: "Weather Application",
+    category: "Frontend",
     description:
-      "Power BI report monitoring employee turnover, satisfaction, and hiring metrics.",
-    technologies: ["Power BI", "HR Analytics", "KPI Tracking"],
-    source: "previous-portfolio",
-    sourceLabel: "Featured on previous portfolio",
+      "A responsive React app that shows live weather from the OpenWeather API.",
+    technologies: ["React", "JavaScript", "OpenWeather API"],
+    repoUrl: `${github}/Weather_App`,
   },
 ]

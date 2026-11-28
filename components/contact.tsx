@@ -50,7 +50,7 @@ export function Contact() {
           <div className="lg:col-span-5 space-y-8">
             <Reveal>
               <div className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-                09 // CONTACT &amp; AVAILABILITY
+                05 // CONTACT &amp; AVAILABILITY
               </div>
               <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
                 {profile.contact.headline}
@@ -180,7 +180,7 @@ export function Contact() {
                     type="text"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Data Analytics / Backend Role / Project Collaboration"
+                    placeholder="Full-time role / Freelance project"
                     className="w-full rounded border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                   />
                 </div>

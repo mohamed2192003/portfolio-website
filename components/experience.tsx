@@ -1,7 +1,6 @@
 import { GraduationCap, Briefcase } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { educationList, experiences } from "@/lib/data/experience"
-import { cn } from "@/lib/utils"
 
 export function Experience() {
   return (
@@ -10,14 +9,14 @@ export function Experience() {
         <Reveal>
           <div className="max-w-3xl mb-14">
             <div className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-              08 // CAREER EVOLUTION &amp; EDUCATION
+              04 // EXPERIENCE &amp; EDUCATION
             </div>
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              From Operational Floors to Data &amp; Software Systems
+              From Operations Floors to Full-Stack Systems
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
-              A progression from high-volume customer records and industrial production reporting
-              into healthcare information systems, data analytics, and software engineering.
+              From production reporting and hospital records, through data analytics,
+              to building a company&apos;s e-commerce platform as its sole engineer.
             </p>
           </div>
         </Reveal>
@@ -83,23 +82,9 @@ export function Experience() {
             <div className="space-y-4">
               {educationList.map((edu, idx) => (
                 <Reveal key={edu.id} delayMs={idx * 80}>
-                  <div
-                    className={cn(
-                      "rounded-xl border p-5 sm:p-6",
-                      edu.isPlaceholder
-                        ? "border-dashed border-border bg-card/50"
-                        : "border-border bg-card"
-                    )}
-                  >
+                  <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span
-                        className={cn(
-                          "rounded border px-2 py-0.5 font-mono text-[10px]",
-                          edu.isPlaceholder
-                            ? "border-border bg-background text-muted-foreground"
-                            : "border-primary/40 bg-primary/10 text-primary"
-                        )}
-                      >
+                      <span className="rounded border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[10px] text-primary">
                         {edu.status}
                       </span>
                       <span className="font-mono text-xs text-muted-foreground">{edu.period}</span>

@@ -5,28 +5,27 @@ import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Mohamed Shawky — Data Analyst, Backend Developer & Software Engineering",
+  title: "Mohamed Shawky — Full-Stack Developer | Data-Driven Business Systems",
   description:
-    "Portfolio of Mohamed Shawky Mohamed Ibrahim. Statistics & Computer Science student at Alexandria University bridging exploratory data analytics, Node.js/Express/MongoDB backend engineering, and operational systems.",
+    "Mohamed Shawky is a full-stack developer with a data analyst's eye. He builds web systems with Next.js, NestJS, PostgreSQL, and Prisma that turn a company's data into screens people can decide from.",
   keywords: [
     "Mohamed Shawky",
-    "Data Analyst",
-    "Backend Developer",
-    "Software Engineering",
-    "Alexandria University",
-    "Python",
-    "Power BI",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "React",
+    "Full-Stack Developer",
     "Next.js",
+    "NestJS",
+    "PostgreSQL",
+    "Prisma",
+    "TypeScript",
+    "Data Analytics",
+    "Admin Dashboards",
+    "E-Commerce",
+    "Alexandria",
   ],
   authors: [{ name: "Mohamed Shawky Mohamed Ibrahim" }],
   openGraph: {
-    title: "Mohamed Shawky — Data × Code × Systems",
+    title: "Mohamed Shawky — I build systems that make data usable",
     description:
-      "From Data to Decisions. From Code to Systems. Data Analytics, Backend Engineering, and Software Applications.",
+      "Full-stack developer with a data analyst's eye. Next.js, NestJS, PostgreSQL, Prisma, and data analytics.",
     type: "website",
   },
 }

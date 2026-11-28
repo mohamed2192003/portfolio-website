@@ -55,7 +55,6 @@ export default function CvPage() {
               Education
             </h2>
             {educationList
-              .filter((e) => !e.isPlaceholder)
               .map((edu) => (
                 <div key={edu.id} className="space-y-1">
                   <div className="flex flex-wrap justify-between gap-2">

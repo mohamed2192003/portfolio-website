@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils"
 
 const filterCategories: ProjectFilterCategory[] = [
   "All",
-  "Data Analytics",
+  "Full-Stack",
   "Backend",
   "Frontend",
-  "Machine Learning",
+  "Data & ML",
 ]
 
 function ProjectVisualPreview({ project }: { project: ProjectCaseStudy }) {
@@ -25,7 +25,7 @@ function ProjectVisualPreview({ project }: { project: ProjectCaseStudy }) {
       <div className="rounded-lg border border-border bg-background/85 p-4 sm:p-5">
         <div className="flex items-center justify-between border-b border-border/70 pb-2.5 mb-4">
           <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
-            BACKEND ARCHITECTURE FLOW
+            ARCHITECTURE FLOW
           </span>
           <Database className="h-3.5 w-3.5 text-primary" />
         </div>
@@ -91,7 +91,7 @@ function ProjectVisualPreview({ project }: { project: ProjectCaseStudy }) {
 
 export function Projects() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>("All")
-  const [expandedId, setExpandedId] = useState<string | null>("course-management-system")
+  const [expandedId, setExpandedId] = useState<string | null>("samy-modern-platform")
   const [showAdditional, setShowAdditional] = useState(false)
 
   const filteredProjects = featuredProjects.filter((project) =>
@@ -105,13 +105,13 @@ export function Projects() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div>
               <div className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-                03 // SELECTED WORK
+                01 // SELECTED WORK
               </div>
               <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-                Engineering &amp; Analytics Case Studies
+                Systems, APIs &amp; Analytics
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-muted-foreground">
-                Backend APIs, responsive React applications, business intelligence dashboards, and predictive models.
+                Production work first, then the backend, frontend, and data projects behind it. Every public project links to its code.
               </p>
             </div>
 
@@ -156,6 +156,11 @@ export function Projects() {
                         <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                           {project.categoryLabel}
                         </span>
+                        {project.status && (
+                          <span className="rounded border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                            {project.status}
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -206,7 +211,7 @@ export function Projects() {
                         ) : (
                           <span className="inline-flex items-center gap-1.5 rounded border border-border/60 bg-background/40 px-3 py-2 font-mono text-[11px] text-muted-foreground">
                             <Github className="h-3.5 w-3.5" />
-                            Repo link available on request
+                            {project.repoNote ?? "Code available on request"}
                           </span>
                         )}
 
@@ -287,13 +292,13 @@ export function Projects() {
             className="w-full flex items-center justify-between rounded-lg border border-border bg-card px-6 py-4 text-left transition-colors hover:border-primary/60"
           >
             <div>
-              <div className="font-mono text-xs text-primary">ARCHIVE // ADDITIONAL PROJECTS</div>
+              <div className="font-mono text-xs text-primary">MORE PROJECTS</div>
               <div className="text-base font-semibold text-foreground mt-0.5">
-                Blog Application, Sarahah Clone, Flight Data Analysis &amp; HR Analytics Dashboard
+                {additionalProjects.map((item) => item.title).join(", ")}
               </div>
             </div>
             <span className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
-              {showAdditional ? "Collapse" : "Expand (4)"}
+              {showAdditional ? "Collapse" : `Expand (${additionalProjects.length})`}
               {showAdditional ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </span>
           </button>
@@ -310,9 +315,17 @@ export function Projects() {
                       <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
                         {item.category}
                       </span>
-                      <span className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                        {item.sourceLabel}
-                      </span>
+                      {item.repoUrl && (
+                        <a
+                          href={item.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-foreground hover:border-primary hover:text-primary"
+                        >
+                          <Github className="h-3 w-3" />
+                          GitHub
+                        </a>
+                      )}
                     </div>
                     <h4 className="text-lg font-semibold text-foreground">{item.title}</h4>
                     <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
