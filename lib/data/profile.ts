@@ -46,7 +46,7 @@ export const profile = {
     headline: "Let's build something useful.",
     subheadline:
       "Open to full-time roles and freelance projects, remote or in Alexandria, Egypt.",
-    email: "hamoshawky995@gmail.com",
+    email: "mohamedshawky1335@gmail.com",
     phone: "+20 1019625214",
     availability: "Open to full-time roles and freelance projects",
     languages: [
