@@ -67,8 +67,8 @@ export const profile = {
     },
     {
       label: "Email",
-      href: "mailto:hamoshawky995@gmail.com",
-      handle: "hamoshawky995@gmail.com",
+      href: "mailto:mohamedshawky1335@gmail.com",
+      handle: "mohamedshawky1335@gmail.com",
     },
   ] satisfies SocialLink[],
 } as const
