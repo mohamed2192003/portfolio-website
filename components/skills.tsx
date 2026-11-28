@@ -9,7 +9,6 @@ const tierStyles: Record<SkillTier, string> = {
   "Experienced Through Projects": "border-primary/50 bg-primary/10 text-primary",
   "Hands-On": "border-signal/50 bg-signal/10 text-signal",
   "Familiar With": "border-border bg-secondary text-foreground/80",
-  "Currently Exploring": "border-border bg-muted text-muted-foreground",
 }
 
 export function Skills() {
@@ -38,13 +37,13 @@ export function Skills() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
               <div className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-                02 // TECHNICAL ECOSYSTEM
+                03 // TECHNICAL SKILLS
               </div>
               <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
                 Skills Grounded in Practice
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-muted-foreground">
-                Organized by engineering domain and verified experience level—no arbitrary percentage bars.
+                What I use, and where I used it.
               </p>
             </div>
 

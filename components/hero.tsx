@@ -20,24 +20,24 @@ const systemNodes: Record<
 > = {
   data: {
     code: "NODE_01",
-    title: "Data Analytics & ML",
-    subtitle: "Exploratory analysis, statistical modeling & BI reporting",
-    stack: ["Python", "Pandas", "Scikit-learn", "SQL", "Power BI"],
-    outputs: ["EDA & Feature Prep", "Regression Forecasting", "Interactive BI Dashboards"],
+    title: "Data & Reporting",
+    subtitle: "Analysis, SQL reporting & dashboards",
+    stack: ["SQL", "Python", "Pandas", "Power BI"],
+    outputs: ["Sales Reports", "Product Statistics", "Interactive Dashboards"],
   },
   code: {
     code: "NODE_02",
-    title: "Backend & Frontend Code",
-    subtitle: "MVC REST APIs, auth flows & responsive React interfaces",
-    stack: ["Node.js", "Express.js", "MongoDB", "React.js", "Next.js"],
-    outputs: ["JWT & Role-Based Auth", "Validated CRUD APIs", "Redux & TypeScript UI"],
+    title: "Full-Stack Engineering",
+    subtitle: "APIs, databases & responsive interfaces",
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "TypeScript"],
+    outputs: ["Validated REST APIs", "JWT & Role-Based Auth", "Storefronts & Admin Panels"],
   },
   systems: {
     code: "NODE_03",
-    title: "Operational Systems",
-    subtitle: "Connecting industrial, healthcare & business records to decisions",
-    stack: ["SAP-based HIS", "Production Reports", "Quality Metrics", "Workflows"],
-    outputs: ["Downtime Pattern Tracking", "Patient & Admissions Records", "Reporting Pipelines"],
+    title: "Business Systems",
+    subtitle: "Software that fits how a company actually runs",
+    stack: ["E-Commerce", "Admin Panels", "Reporting", "Workflows"],
+    outputs: ["Catalog & Order Management", "Decision-Ready Reports", "Tools a Team Runs Without a Developer"],
   },
 }
 
@@ -70,7 +70,7 @@ export function Hero() {
             </span>
           </div>
           <div className="font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
-            B.Sc. Statistics &amp; Computer Science • 2022–Present
+            Full Stack Engineer @ Samy Modern
           </div>
         </div>
 

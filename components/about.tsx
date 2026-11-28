@@ -11,7 +11,7 @@ export function About() {
           <div className="lg:col-span-5 space-y-6">
             <Reveal>
               <div className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-                01 // IDENTITY &amp; PERSPECTIVE
+                02 // ABOUT
               </div>
               <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-[1.12]">
                 {profile.about.lead}
@@ -19,7 +19,7 @@ export function About() {
             </Reveal>
 
             <Reveal delayMs={70}>
-              <div className="relative overflow-hidden rounded-xl border border-border bg-[#07080a]">
+              <div className="relative overflow-hidden rounded-xl border border-border bg-card">
                 <div className="relative aspect-[4/5] w-full">
                   <Image
                     src="/AI.jpg"
@@ -31,7 +31,7 @@ export function About() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a0d]/85 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent"
                   />
                 </div>
                 <div className="flex items-center justify-between border-t border-border/80 bg-card/90 px-4 py-3 font-mono text-[11px]">
@@ -44,12 +44,12 @@ export function About() {
             <Reveal delayMs={120}>
               <div className="rounded-lg border border-border bg-card p-5 space-y-3 font-mono text-xs">
                 <div className="flex justify-between gap-4 border-b border-border/70 pb-2.5">
-                  <span className="text-muted-foreground">ACADEMIC TRACK</span>
-                  <span className="text-foreground text-right">B.Sc. Statistics &amp; CS</span>
+                  <span className="text-muted-foreground">CURRENT ROLE</span>
+                  <span className="text-foreground text-right">Full Stack Engineer, Samy Modern</span>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-border/70 pb-2.5">
-                  <span className="text-muted-foreground">INSTITUTION</span>
-                  <span className="text-foreground text-right">Alexandria University</span>
+                  <span className="text-muted-foreground">EDUCATION</span>
+                  <span className="text-foreground text-right">B.Sc. Statistics &amp; CS, Alexandria University</span>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-border/70 pb-2.5">
                   <span className="text-muted-foreground">BASE</span>

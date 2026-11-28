@@ -3,7 +3,7 @@ export interface ExperienceItem {
   role: string
   organization: string
   period: string
-  type: "Internship" | "Operational Role" | "Customer Operations"
+  type: "Full-time" | "Internship" | "Operational Role" | "Customer Operations"
   domainTag: string
   highlights: string[]
   evolutionNote: string
@@ -14,12 +14,26 @@ export interface EducationItem {
   degree: string
   institution: string
   period: string
-  status: "In Progress" | "Editable Placeholder"
+  status: "In Progress" | "Completed"
   details: string[]
-  isPlaceholder?: boolean
 }
 
 export const experiences: ExperienceItem[] = [
+  {
+    id: "samy-modern",
+    role: "Full Stack Engineer",
+    organization: "Samy Modern",
+    period: "July 2026 – Present",
+    type: "Full-time",
+    domainTag: "E-COMMERCE & ADMIN SYSTEMS",
+    highlights: [
+      "Sole engineer building the company's e-commerce platform and admin panel from the ground up (in development).",
+      "Own the full build end to end: database design, API, storefront, and admin panel.",
+      "Building the admin dashboard with sales reports and product statistics, so the business can see what sells.",
+      "Stack: Next.js, NestJS, PostgreSQL 16, Prisma.",
+    ],
+    evolutionNote: "Where data analysis and full-stack engineering meet in one production system.",
+  },
   {
     id: "nti",
     role: "Data Analysis Intern",
@@ -83,7 +97,6 @@ export const experiences: ExperienceItem[] = [
     highlights: [
       "Managed high-volume customer interactions.",
       "Maintained accurate activity records.",
-      "Strengthened communication, problem-solving, and client service skills.",
     ],
     evolutionNote: "Built discipline in accurate record-keeping and stakeholder communication.",
   },
@@ -93,7 +106,7 @@ export const educationList: EducationItem[] = [
   {
     id: "alexandria-university",
     degree: "Bachelor of Science in Statistics & Computer Science",
-    institution: "Faculty of Science — Alexandria University",
+    institution: "Faculty of Science, Alexandria University",
     period: "2022 – Present",
     status: "In Progress",
     details: [
@@ -101,35 +114,22 @@ export const educationList: EducationItem[] = [
     ],
   },
   {
-    id: "route-academy-placeholder",
-    degree: "Full Stack Web Development Diploma & Top Achiever Recognition",
-    institution: "Route Academy (Confirm exact dates & details)",
-    period: "[Editable Placeholder — Dates TBD]",
-    status: "Editable Placeholder",
-    isPlaceholder: true,
+    id: "route-full-stack",
+    degree: "Full-Stack Web Development Diploma",
+    institution: "Route Academy",
+    period: "2026",
+    status: "Completed",
     details: [
-      "Placeholder slot ready for confirmed diploma dates, track details, and Top Achiever recognition.",
+      "Recognized as a Top Achiever in the program.",
+      "Named Top Performer in the Back-End Development (Node.js) track.",
     ],
   },
-]
-
-export const enterprisePillars = [
   {
-    code: "01",
-    environment: "Petroleum Operations",
-    organizations: "Masr Petroleum • Alexandria Petroleum Company",
-    focus: "Production reporting, operational datasets, quality metrics, and recurring downtime pattern tracking.",
-  },
-  {
-    code: "02",
-    environment: "Healthcare Workflows",
-    organizations: "Healthcare Institution (Hospital Coordinator Intern)",
-    focus: "Operational exposure to SAP-based Hospital Information Systems (HIS), patient records, admissions workflows, and medical documentation.",
-  },
-  {
-    code: "03",
-    environment: "Data & Software Bridge",
-    organizations: "NTI • Academic & Engineering Projects",
-    focus: "Translating operational records into structured databases, validated REST APIs, and decision-ready BI dashboards.",
+    id: "route-front-end",
+    degree: "Professional Program in Front-End Web Development",
+    institution: "Route Academy",
+    period: "2024",
+    status: "Completed",
+    details: ["Front-end development diploma."],
   },
 ]
