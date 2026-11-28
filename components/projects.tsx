@@ -144,7 +144,7 @@ export function Projects() {
             const isExpanded = expandedId === project.id
             return (
               <Reveal key={project.id} delayMs={Math.min(idx * 50, 200)}>
-                <article className="rounded-xl border border-border bg-card/90 p-6 sm:p-8 transition-colors hover:border-primary/40">
+                <article className="hover-lift rounded-xl border border-border bg-card/90 p-6 sm:p-8 hover:border-primary/40">
                   <div className="grid gap-8 lg:grid-cols-12 items-start">
                     {/* Left Info Column */}
                     <div className="lg:col-span-6 space-y-5">
@@ -251,7 +251,7 @@ export function Projects() {
 
                   {/* Expandable Case Study Details */}
                   {isExpanded && (
-                    <div className="mt-8 pt-6 border-t border-border grid gap-6 md:grid-cols-3">
+                    <div className="animate-fade-in mt-8 pt-6 border-t border-border grid gap-6 md:grid-cols-3">
                       <div className="space-y-1.5">
                         <div className="font-mono text-[11px] tracking-widest uppercase text-primary">
                           Problem
@@ -304,7 +304,7 @@ export function Projects() {
           </button>
 
           {showAdditional && (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="animate-fade-in mt-4 grid gap-4 sm:grid-cols-2">
               {additionalProjects.map((item) => (
                 <div
                   key={item.id}

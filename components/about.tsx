@@ -76,7 +76,7 @@ export function About() {
             <div className="grid gap-4 sm:grid-cols-2">
               {profile.about.pillars.map((pillar, idx) => (
                 <Reveal key={pillar.code} delayMs={120 + idx * 60}>
-                  <div className="h-full rounded-lg border border-border bg-card/70 p-5 transition-colors hover:border-primary/60">
+                  <div className="hover-lift h-full rounded-lg border border-border bg-card/70 p-5 hover:border-primary/60">
                     <div className="font-mono text-xs text-primary mb-2">{pillar.code}</div>
                     <h3 className="text-base font-semibold text-foreground mb-1.5">{pillar.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{pillar.detail}</p>

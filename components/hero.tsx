@@ -78,29 +78,35 @@ export function Hero() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10 items-start">
           {/* Editorial Typography Column */}
           <div className="lg:col-span-7 space-y-7">
-            <div className="inline-flex items-center gap-2 rounded border border-border bg-card/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] text-primary">
+            <div className="animate-rise inline-flex items-center gap-2 rounded border border-border bg-card/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] text-primary">
               <span>{profile.roleLine}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.02] text-foreground">
+            <h1
+              className="animate-rise text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.02] text-foreground"
+              style={{ animationDelay: "90ms" }}
+            >
               From{" "}
               <span className="text-primary">Data</span> to Decisions.
               <br />
-              From <span className="underline decoration-primary/60 decoration-2 underline-offset-8">Code</span> to Systems.
+              From <span className="accent-bar">Code</span> to Systems.
             </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground">
+            <p
+              className="animate-rise max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground"
+              style={{ animationDelay: "180ms" }}
+            >
               {profile.positioningStatement}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="animate-rise flex flex-wrap items-center gap-3 pt-2" style={{ animationDelay: "270ms" }}>
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center gap-2 rounded bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
               >
                 Explore Selected Work
-                <ArrowDownRight className="h-4 w-4" />
+                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
               <a
                 href="#contact"
@@ -118,7 +124,10 @@ export function Hero() {
             </div>
 
             {/* Socials Strip */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-border/70">
+            <div
+              className="animate-rise flex flex-wrap items-center gap-6 pt-4 border-t border-border/70"
+              style={{ animationDelay: "360ms" }}
+            >
               {profile.socials.map((social) => (
                 <a
                   key={social.label}
@@ -135,7 +144,7 @@ export function Hero() {
           </div>
 
           {/* Interactive Architecture Identity Module */}
-          <div className="lg:col-span-5">
+          <div className="animate-rise lg:col-span-5" style={{ animationDelay: "240ms" }}>
             <div className="rounded-lg border border-border bg-card/95 p-5 sm:p-6 shadow-2xl shadow-black/20">
               <div className="flex items-center justify-between border-b border-border pb-3 mb-5">
                 <span className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
@@ -248,7 +257,7 @@ export function Hero() {
               </div>
 
               {/* Active Node Inspection */}
-              <div className="space-y-4">
+              <div key={activeNode} className="animate-fade-in space-y-4">
                 <div>
                   <h2 className="text-lg font-semibold text-foreground">{current.title}</h2>
                   <p className="text-xs text-muted-foreground mt-1">{current.subtitle}</p>

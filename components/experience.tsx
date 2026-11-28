@@ -36,7 +36,7 @@ export function Experience() {
                     {/* Timeline Node */}
                     <span className="absolute -left-[29px] sm:-left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background" />
 
-                    <div className="rounded-xl border border-border bg-card p-5 sm:p-6 transition-colors hover:border-primary/50">
+                    <div className="hover-lift rounded-xl border border-border bg-card p-5 sm:p-6 hover:border-primary/50">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span className="font-mono text-[10px] tracking-widest uppercase text-primary">
                           {exp.domainTag}

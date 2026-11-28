@@ -125,7 +125,7 @@ export function Skills() {
                     {domain.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="rounded border border-border/80 bg-background/60 p-3 transition-colors hover:border-primary/40"
+                        className="hover-lift rounded border border-border/80 bg-background/60 p-3 hover:border-primary/40"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <span className="text-sm font-medium text-foreground">{skill.name}</span>
